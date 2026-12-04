@@ -1,8 +1,9 @@
 class ApplicationController < ActionController::Base
-  skip_forgery_protection
+  protect_from_forgery with: :exception
 
   helper_method :admin_signed_in?
+
   def admin_signed_in?
-    request.env['REMOTE_USER'].present?
+    current_user&.admin? == true
   end
 end
