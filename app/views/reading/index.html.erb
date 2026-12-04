@@ -10,7 +10,7 @@
 
   <div class="py-2">
     <p>
-      Since completing my bachelor's in March, I’ve taken up reading—this time purely for my own enrichment. Although my reading journey is still in its early stages, it has already broadened my perspective and left me with a robust list of books I am eager to explore. Many people say they don’t like to read, but I think that they are mistaken. More often than not, they simply haven’t yet found what they love to read.
+        Since graduating from college, reading has become one of my favorite pursuits. It has broadened my perspective, challenged my thinking, and introduced me to subjects I might otherwise never have explored. Many people say they don’t like to read, but I think that more often than not, they simply haven’t yet found what they love to read.
     </p>
   </div>
 
@@ -44,7 +44,7 @@
             <th scope="col" class="text-center"></th>
           <% end %>
           <th scope="col">TITLE</th>
-          <th scope="col">DATE</th>
+          <%# <th scope="col">DATE</th> %>
           <th scope="col">RATING</th>
           <th scope="col"></th>
         </tr>
@@ -65,15 +65,6 @@
             </td>
 
             <td  class="">
-              <% if book.start_date == book.end_date %>
-                <%= book.start_date.strftime("%B %-d, %Y") %>
-              <% elsif book.start_date.month == book.end_date.month %>
-                <%= book.start_date.strftime("%B %-d") %>–<%= book.end_date.strftime("%-d, %Y") %>
-              <% else %>
-                <%= book.start_date.strftime("%B %-d") %> – <%= book.end_date.strftime("%B %-d, %Y") %>
-              <% end %>            
-            </td>
-            <td  class="">
               <%= book.rating %>
             </td>
             <td  class="align-middle">
@@ -84,9 +75,10 @@
           </tr>
 
           <tr>
-            <td colspan="4">
+            <%# <td colspan="4"> %>
+            <td colspan="<%= current_user&.admin? ? 4 : 3 %>">
               <div id="notes<%= book.id %>" class="collapse mt-2 text-indent notes-border">
-                <%= book.notes.html_safe %>
+                <%= simple_format(book.notes) %>
               </div>
             </td>
           </tr>
