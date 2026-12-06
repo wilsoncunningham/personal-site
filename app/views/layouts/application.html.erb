@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html>  
   <head>
-    <title><%= content_for?(:title) ? yield(:title) : "Wilson Cunningham" %></title>
+    <% page_title = content_for?(:title) ? yield(:title) : "Wilson Cunningham" %>
+    <% page_description = content_for?(:meta_description) ? yield(:meta_description) : "Personal website of Wilson Cunningham, University of Chicago graduate, investment management professional, and former professional baseball player." %>
+
+    <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Wilson Cunningham – University of Chicago graduate in Computational & Applied Mathematics and former professional athlete.">
+    <meta name="description" content="<%= page_description %>">
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -11,50 +14,51 @@
     <%= favicon_link_tag 'favicon.png' %>
 
     <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:title" content="Wilson Cunningham">
-    <meta property="og:description" content="Official website of Wilson Cunningham — professional baseball pitcher, scholar, and adventurer.">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
     <meta property="og:image" content="<%= image_url('headshot.JPG') %>">
-    <meta property="og:url" content="https://wilsoncunningham.com/">
+    <meta property="og:url" content="https://wilsoncunningham.com<%= request.path %>">
     <meta property="og:type" content="website">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wilson Cunningham">
-    <meta name="twitter:description" content="Official website of Wilson Cunningham — professional baseball pitcher, scholar, and adventurer.">
+    <meta name="twitter:title" content="<%= page_title %>">
+    <meta name="twitter:description" content="<%= page_description %>">
     <meta name="twitter:image" content="<%= image_url('headshot.JPG') %>">
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=EB+Garamond:ital,wght@0,300..800;1,300..800&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
-
+    <!-- Bootstrap -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" defer></script>
 
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" type="image/png" sizes="32x32" href="images/wc-favicon-square.png">
 
+    <!-- Application Assets -->
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
-    <!--Headshot Fade Script-->
+    <!-- Headshot Fade Script -->
     <script>
       window.addEventListener("load", function() {
-        document.querySelector(".headshot").classList.add("visible");
+        document.querySelector(".headshot")?.classList.add("visible");
       });
     </script>
 
-    <!--Body Fade Script-->
+    <!-- Body Fade Script -->
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        document.querySelector(".page-content").classList.add("fade-in");
+      document.addEventListener("DOMContentLoaded", function() {
+        document.querySelector(".page-content")?.classList.add("fade-in");
       });
     </script>
 
-
-    <!-- Google Analytics tag (gtag.js) -->
+    <!-- Google Analytics (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JNQEZ3GQBR"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -65,6 +69,7 @@
     </script>
 
   </head>
+
 
   <body class="bg-standard pb-2">
 
