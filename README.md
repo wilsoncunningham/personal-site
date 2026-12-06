@@ -1,148 +1,51 @@
+
 # Wilson Cunningham — Personal Website
 
-This repository contains the source code for my personal website: [wilsoncunningham.com](https://wilsoncunningham.com).  
-The site serves as a portfolio of my technical projects, reading log, and interactive features I’ve built while learning web development.  
+This repository contains the source code for my personal website, [wilsoncunningham.com](https://wilsoncunningham.com).
 
----
+I built this website to bring together several of my personal, academic, and professional interests. It serves as both a personal outlet and an ongoing exercise in full-stack web development.
 
 ## Features
 
-- **Landing Page** – central hub with navigation to reading log, portfolio, and other sections.  
-- **Reading Log** – dynamic book database with pagination, Bootstrap styling, and dark/light theme toggle.  
-- **Interactive Components** – tables, pagination controls, Bootstrap icons, and theme customization.  
-
----
+- **Homepage** — A personal introduction and overview of the website.
+- **Career** — My professional, academic, and athletic background.
+- **Reading Log** — A database-backed collection of books I have read, including personal reflections, ratings, and pagination.
+- **Hiking** — A collection of outdoor experiences and an interactive photography gallery.
+- **Administration** — Authenticated administrative tools for managing books, photographs, and notebook entries.
+- **Theme Customization** — Light and dark modes with persistent user preferences.
+- **Projects** — A link to my separate [project portfolio](https://projects.wilsoncunningham.com), which showcases other applications and technical projects.
 
 ## Tech Stack
 
-- **Framework:** Ruby on Rails  
-- **Frontend:** HTML, CSS, Bootstrap 5  
-- **Database:** PostgreSQL  
-- **Version Control:** Git & GitHub  
-- **Hosting/Domain:** Deployed at [wilsoncunningham.com](https://wilsoncunningham.com)  
-
----
+| Component | Technology |
+| --- | --- |
+| Framework | Ruby on Rails |
+| Languages | Ruby, JavaScript, HTML, CSS |
+| Templating | Embedded Ruby (ERB) |
+| Database | PostgreSQL |
+| Frontend | Bootstrap 5, custom CSS |
+| Authentication | Devise |
+| Image Management | Active Storage |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
-- `app/controllers/` – Rails controllers for reading log and other pages.  
-- `app/views/` – HTML/ERB templates.  
-- `app/assets/stylesheets/` – custom CSS and Bootstrap overrides.  
-- `db/migrate/` – database schema migrations.  
+- `app/controllers/` — Application logic and request handling.
+- `app/models/` — Data models, relationships, and validations.
+- `app/views/` — HTML and ERB templates.
+- `app/assets/` — Stylesheets, images, and other static assets.
+- `app/javascript/` — Client-side JavaScript.
+- `config/` — Application configuration and routing.
+- `db/` — Database schema and migrations.
 
----
+## Ongoing Development
 
-## Roadmap
-
-- Expand reading log with filters, search, and stats.  
-- Improve mobile responsiveness.  
-- Add blog functionality for posts on coding, finance, and baseball.  
-
----
+This website is an ongoing personal project. I continue to refine its design, expand its functionality, and improve my understanding of full-stack development.
 
 ## Contact
 
-Created and maintained by **Wilson Cunningham**.  
-- Website: [wilsoncunningham.com](https://wilsoncunningham.com)  
-- LinkedIn: [linkedin.com/in/wilsoncunningham](https://linkedin.com/in/wilsoncunningham)  
+Created and maintained by **Wilson Cunningham**.
 
-
-
-
-
----------------------------------------------
-
-
-
-# Rails Template
-
-This is a base Ruby on Rails repository configured for learning with Codespaces (and Gitpod).
-
-- Ruby version: `3.2.1`
-- Rails version: `7.1.3.3`
-
-
-We've added additional Ruby gems and other software that aren't automatically available in a new Rails app, and configured 
-
-### UJS and Turbo
-
-In Rails version 7, support for Unobtrusive JavaScript (UJS) is not the default. Rather, [this has been replaced with Turbo](https://guides.rubyonrails.org/working_with_javascript_in_rails.html#turbo).
-
-However, in AppDev, we typically want to first demonstrate UJS and then enable Turbo manually when we want it.
-
-Therefore, UJS has been pre-configured here with these steps: 
-
-- Pin UJS + jQuery in `config/importmap.rb` by running:
-
-    ```
-    % ./bin/importmap pin @rails/ujs
-    % ./bin/importmap pin jquery
-    ```
-
-- Add UJS + jQuery via:
-
-    ```js
-    // app/javascript/application.js
-    import jquery from "jquery";
-    window.jQuery = jquery;
-    window.$ = jquery;
-    import Rails from "@rails/ujs"
-    Rails.start();
-    ```
-
-UJS and Turbo can co-exist side-by-side with [these instructions, which we already implemented here](https://github.com/hotwired/turbo-rails/blob/main/UPGRADING.md#upgrading-from-rails-ujs--turbolinks-to-turbo).
-
-By default, Turbo is disabled via:
-
-```js
-// app/javascript/application.js
-import { Turbo } from "@hotwired/turbo-rails"
-Turbo.session.drive = false
-```
-
-Set it to `true` to enable Turbo everywhere, or you can use `data-turbo="true"` to enable Drive on a per-element basis while leaving it globally `false`.
-
-### Additional gems:
-
-- [`appdev_support`](https://github.com/firstdraft/appdev_support)
-- [`annotate`](https://github.com/ctran/annotate_models)
-- [`awesome_print`](https://github.com/awesome-print/awesome_print)
-- [`better_errors`](https://github.com/BetterErrors/better_errors)
-- [`binding_of_caller`](https://github.com/banister/binding_of_caller)
-- [`dotenv-rails`](https://github.com/bkeepers/dotenv)
-- [`draft_generators`](https://github.com/firstdraft/draft_generators/)
-- [`draft_matchers`](https://github.com/jelaniwoods/draft_matchers/)
-- [`devise`](https://github.com/heartcombo/devise)
-- [`faker`](https://github.com/faker-ruby/faker)
-- [`grade_runner`](https://github.com/firstdraft/grade_runner/)
-- [`htmlbeautifier`](https://github.com/threedaymonk/htmlbeautifier/)
-- [`http`](https://github.com/httprb/http)
-- [`pry_rails`](https://github.com/pry/pry-rails)
-- [`rails_db`](https://github.com/igorkasyanchuk/rails_db)
-- [`rails-erd`](https://github.com/voormedia/rails-erd)
-- [`rspec-html-matchers`](https://github.com/kucaahbe/rspec-html-matchers)
-- [`rspec-rails`](https://github.com/rspec/rspec-rails)
-- [`rufo`](https://github.com/ruby-formatter/rufo)
-- [`specs_to_readme`](https://github.com/firstdraft/specs_to_readme)
-- [`table_print`](https://github.com/arches/table_print)
-- [`web_git`](https://github.com/firstdraft/web_git)
-- [`webmock`](https://github.com/bblimke/webmock)
-
-### Additional software:
-- OS Ubuntu 20.04.5 LTS
-- Chromedriver
-- Fly.io's `flyctl`
-- Google Chrome (headless browser)
-- Graphviz
-- Node JS 18
-- NPM 8.19.3
-- Postgresql 12
-- Redis
-- Yarn
-
-### VS Code extensions:
-- vortizhe.simple-ruby-erb
-- mbessey.vscode-rufo
-- aliariff.vscode-erb-beautify
-- eamodio.gitlens
-- setobiralo.erb-commenter
+- **Website:** [wilsoncunningham.com](https://wilsoncunningham.com)
+- **Project Portfolio:** [projects.wilsoncunningham.com](https://projects.wilsoncunningham.com)
+- **LinkedIn:** [Wilson Cunningham](https://www.linkedin.com/in/wilson-cunningham-b7b4a2223/)
